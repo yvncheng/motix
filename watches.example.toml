@@ -1,0 +1,7 @@
+[settings]
+interval_seconds = 60
+cooldown_seconds = 600
+
+[[events]]
+url = "https://ticketplus.com.tw/activity/c28f10dad8b2acf1de5e6aff4051a269"
+products = ["p000019937"]

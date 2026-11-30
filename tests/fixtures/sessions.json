@@ -1,0 +1,124 @@
+{
+ "sessions": [
+  {
+   "eventId": "c28f10dad8b2acf1de5e6aff4051a269",
+   "name": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI（1/9場次）",
+   "hosts": [
+    "主辦：SuperDome 超級圓頂"
+   ],
+   "hidden": false,
+   "date": "2027-01-09 ~ 2027-01-09",
+   "time": "18:00 ~ 18:00",
+   "location": "台北小巨蛋",
+   "address": "台北市松山區南京東路四段2號",
+   "applicants": {
+    "type": "object",
+    "properties": {
+     "identityName": {
+      "type": "string",
+      "required": true,
+      "editable": false
+     },
+     "identityNumber": {
+      "type": "string",
+      "required": true,
+      "editable": false,
+      "foreign": "PASSPORT"
+     },
+     "nationality": {
+      "type": "string",
+      "required": true,
+      "editable": false
+     }
+    }
+   },
+   "ticketArea": true,
+   "sortedIndex": 2,
+   "sessionId": "a9be66a064670178cbd79eaae7bcaccb",
+   "picBigArea": "https://static.ticketplus.com.tw/event/c28f10dad8b2acf1de5e6aff4051a269/a9be66a064670178cbd79eaae7bcaccb/picBigArea_1795608094250.jpeg",
+   "picSmallArea": "https://static.ticketplus.com.tw/event/c28f10dad8b2acf1de5e6aff4051a269/a9be66a064670178cbd79eaae7bcaccb/picSmallArea_1795608094397.jpeg",
+   "exposeStart": "2026-11-20T01:33:00+08:00",
+   "exposeEnd": "2027-01-11T00:00:00+08:00"
+  },
+  {
+   "eventId": "c28f10dad8b2acf1de5e6aff4051a269",
+   "name": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI（1/10場次）",
+   "hosts": [
+    "主辦：SuperDome 超級圓頂"
+   ],
+   "hidden": false,
+   "date": "2027-01-10 ~ 2027-01-10",
+   "time": "17:00 ~ 17:00",
+   "exposeStart": "2026-11-20T01:38:00+08:00",
+   "exposeEnd": "2027-01-11T00:00:00+08:00",
+   "location": "台北小巨蛋",
+   "address": "台北市松山區南京東路四段2號",
+   "applicants": {
+    "type": "object",
+    "properties": {
+     "identityName": {
+      "type": "string",
+      "required": true,
+      "editable": false
+     },
+     "identityNumber": {
+      "type": "string",
+      "required": true,
+      "editable": false,
+      "foreign": "PASSPORT"
+     },
+     "nationality": {
+      "type": "string",
+      "required": true,
+      "editable": false
+     }
+    }
+   },
+   "ticketArea": true,
+   "sortedIndex": 2,
+   "sessionId": "3d51cb3342ce05fcc0278867bcb37e19",
+   "picBigArea": "https://static.ticketplus.com.tw/event/c28f10dad8b2acf1de5e6aff4051a269/3d51cb3342ce05fcc0278867bcb37e19/picBigArea_1795608096151.jpeg",
+   "picSmallArea": "https://static.ticketplus.com.tw/event/c28f10dad8b2acf1de5e6aff4051a269/3d51cb3342ce05fcc0278867bcb37e19/picSmallArea_1795608096331.jpeg"
+  },
+  {
+   "eventId": "c28f10dad8b2acf1de5e6aff4051a269",
+   "name": "JEONGHAN X JOSHUA JOURNEY INTO [DREAMING] - TAIPEI（1/8場次）",
+   "hosts": [
+    "主辦：SuperDome 超級圓頂"
+   ],
+   "hidden": false,
+   "date": "2027-01-08 ~ 2027-01-08",
+   "time": "19:00 ~ 19:00",
+   "location": "台北小巨蛋",
+   "address": "台北市松山區南京東路四段2號",
+   "ticketArea": true,
+   "sortedIndex": 1,
+   "sessionId": "91b806e17e1daf6b3ee3f2572712cb86",
+   "picBigArea": "https://static.ticketplus.com.tw/event/c28f10dad8b2acf1de5e6aff4051a269/91b806e17e1daf6b3ee3f2572712cb86/picBigArea_1795608098341.jpeg",
+   "picSmallArea": "https://static.ticketplus.com.tw/event/c28f10dad8b2acf1de5e6aff4051a269/91b806e17e1daf6b3ee3f2572712cb86/picSmallArea_1795608098548.jpeg",
+   "applicants": {
+    "type": "object",
+    "properties": {
+     "identityName": {
+      "type": "string",
+      "required": true,
+      "editable": false
+     },
+     "identityNumber": {
+      "type": "string",
+      "required": true,
+      "editable": false,
+      "foreign": "PASSPORT"
+     },
+     "nationality": {
+      "type": "string",
+      "required": true,
+      "editable": false
+     }
+    }
+   },
+   "exposeStart": "2026-11-24T15:00:00+08:00",
+   "exposeEnd": "2027-01-10T17:00:00+08:00"
+  }
+ ]
+}

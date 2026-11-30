@@ -1,0 +1,8 @@
+pyproject.toml
+src/motix/__init__.py
+src/motix.egg-info/PKG-INFO
+src/motix.egg-info/SOURCES.txt
+src/motix.egg-info/dependency_links.txt
+src/motix.egg-info/requires.txt
+src/motix.egg-info/top_level.txt
+tests/test_smoke.py
