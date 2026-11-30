@@ -1,0 +1,75 @@
+{
+ "errCode": "00",
+ "errMsg": "",
+ "errDetail": "",
+ "result": {
+  "event": [
+   {
+    "advertisement": {
+     "href": "",
+     "img": "",
+     "title": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "tw": ""
+     }
+    },
+    "atmExpiry": 60,
+    "calendarMode": false,
+    "ccValidation": true,
+    "createdAt": "2026-11-05T15:07:20+08:00",
+    "culturePoint": false,
+    "culturePointType": null,
+    "entertainmentTax": false,
+    "eventEnd": "2027-01-10T00:00:00+08:00",
+    "eventIbon": false,
+    "eventIbonSaleEnd": null,
+    "eventIbonSaleStart": null,
+    "eventNameShort": "",
+    "eventStart": "2027-01-09T00:00:00+08:00",
+    "exposeEnd": "2027-01-11T00:00:00+08:00",
+    "exposeStart": "2026-11-20T01:43:00+08:00",
+    "gaId": "G-NV8ERL6MMB",
+    "hasWarning": false,
+    "hidden": false,
+    "id": "e000001604",
+    "isAdvertised": false,
+    "lock": false,
+    "orderTimeout": 10,
+    "payment": [
+     "CC"
+    ],
+    "pickUp": [
+     "ibon"
+    ],
+    "recaptchaEnable": false,
+    "receipt": false,
+    "saleEnd": "2027-01-10T17:00:00+08:00",
+    "saleStart": "2026-11-20T18:00:00+08:00",
+    "status": "onsale",
+    "taxType": null,
+    "updatedAt": "2026-11-26T13:46:12+08:00",
+    "userLimit": 0,
+    "warningText": {
+     "en": {
+      "content": "",
+      "title": ""
+     },
+     "jp": {
+      "content": "",
+      "title": ""
+     },
+     "kr": {
+      "content": "",
+      "title": ""
+     },
+     "tw": {
+      "content": "",
+      "title": ""
+     }
+    }
+   }
+  ]
+ }
+}
