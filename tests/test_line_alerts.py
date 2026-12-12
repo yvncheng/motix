@@ -122,7 +122,7 @@ def test_delivery_failure_alert_threshold():
         def fetch_status(self, p, a):
             return StatusResult([ProductStatus("p1", "a1", "s1", "e1", seq.pop(0) if len(seq) > 1 else S.AVAILABLE)])
 
-    p = Poller(store, P2(), Notif(fail=True), Settings(jitter=0, alert_after_failures=3),
+    p = Poller(store, P2(), Notif(fail=True), Settings(jitter=0, alert_after_failures=3, max_event_age_seconds=86400),
                alerter=alerter(store, rec))
     for i in range(5):
         p.run_due(T0 + i * 1000)

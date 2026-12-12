@@ -33,6 +33,7 @@ class Settings:
     max_blocked: int = 5
     jitter: float = 0.1
     alert_after_failures: int = 5
+    max_event_age_seconds: float = 1800.0  # 超過這個時間仍未送出的通知視為過期，不再補發
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,8 @@ def parse_config(text: str) -> Config:
     settings = Settings(**s)
     if settings.interval_seconds <= 0 or settings.cooldown_seconds < 0:
         raise ConfigError("interval_seconds 必須大於 0，cooldown_seconds 不可為負")
+    if settings.max_event_age_seconds <= 0:
+        raise ConfigError("max_event_age_seconds 必須大於 0")
 
     events = []
     for i, e in enumerate(raw.get("events", []), 1):

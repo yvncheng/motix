@@ -23,9 +23,14 @@ log = logging.getLogger("motix")
 
 def setup(config, store: Store, provider) -> int:
     """登記所有活動，回傳成功登記的票種數。"""
+    configured = {p for ev in config.events for p in ev.products}
+    for pid in store.disable_watches_except(configured):
+        log.info("票種 %s 已不在設定檔中，停止追蹤", pid)
     total = 0
     for ev in config.events:
         reg = register_event(store, provider, ev)
+        if reg.reenabled:
+            log.warning("活動 %s 先前被自動停用，已恢復輪詢", ev.url)
         for pid, why in reg.rejected.items():
             log.error("票種 %s 被拒絕: %s", pid, why)
         if reg.event_error:

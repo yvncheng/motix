@@ -36,6 +36,7 @@ class ProductStatus:
     event_id: str | None
     status: Status
     count: int | None = None
+    raw_status: str | None = None  # 平台原始字串，unknown 告警時用來說明
 
 
 @dataclass(frozen=True)
