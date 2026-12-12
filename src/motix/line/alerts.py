@@ -1,6 +1,7 @@
 ﻿"""管理者告警與每日心跳。告警失敗只記錄 log，不遞迴。"""
 import logging
 
+from motix.detection.alerting import anomaly_alert_key, disabled_alert_key
 from motix.detection.store import Store
 from motix.line.client import LineClient, mask
 from motix.line.errors import LineError
@@ -27,7 +28,7 @@ class LineAlerter:
         return True
 
     def event_disabled(self, event_hex_id, blocked_count, now):
-        self._send(f"disabled:{event_hex_id}",
+        self._send(disabled_alert_key(event_hex_id),
                    f"【告警】活動 {event_hex_id} 連續被限流 {blocked_count} 次，已自動停用。", now)
 
     def event_failing(self, event_hex_id, failures, now):
@@ -36,6 +37,14 @@ class LineAlerter:
 
     def event_recovered(self, event_hex_id):
         self.store.clear_alert(f"failing:{event_hex_id}")
+
+    def event_anomaly(self, event_hex_id, detail, polls, now):
+        self._send(anomaly_alert_key(event_hex_id),
+                   f"【告警】活動 {event_hex_id} 連續 {polls} 次回應異常：{detail}。"
+                   "平台可能改版，這些票種目前偵測不到釋票。", now)
+
+    def anomaly_recovered(self, event_hex_id):
+        self.store.clear_alert(anomaly_alert_key(event_hex_id))
 
     def delivery_failing(self, failures, now):
         self._send("delivery", f"【告警】通知推播連續失敗 {failures} 次，請檢查 LINE 設定與額度。", now)

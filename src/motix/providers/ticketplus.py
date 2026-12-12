@@ -149,6 +149,7 @@ class TicketPlusProvider:
                 event_id=p.get("eventId"),
                 status=normalize_status(p.get("status"), p.get("count")),
                 count=p.get("count"),
+                raw_status=p.get("status"),
             )
             for p in products
             if "id" in p

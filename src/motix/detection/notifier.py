@@ -8,9 +8,13 @@ from motix.detection.store import ReleaseEvent
 log = logging.getLogger("motix.notify")
 
 
+class DeliveryUnavailable(Exception):
+    """目前無法交付任何通知（例如憑證無效、額度用完）；poller 會暫停交付一段時間再試。"""
+
+
 class Notifier(Protocol):
     def notify(self, event: ReleaseEvent) -> None:
-        """交付失敗時應丟出例外，以便稍後重送。"""
+        """交付失敗時應丟出例外，以便稍後重送；重試無益時丟出 DeliveryUnavailable。"""
 
 
 def format_event(event: ReleaseEvent) -> str:
