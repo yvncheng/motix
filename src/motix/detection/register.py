@@ -1,6 +1,7 @@
 """以 Provider 目錄驗證設定並登記 watches。"""
 from dataclasses import dataclass, field
 
+from motix.detection.alerting import disabled_alert_key
 from motix.detection.config import EventConfig
 from motix.detection.store import Store, Watch
 from motix.providers.ticketplus import ProviderError
@@ -11,6 +12,7 @@ class Registration:
     registered: list[Watch] = field(default_factory=list)
     rejected: dict[str, str] = field(default_factory=dict)  # product_id -> 原因
     event_error: str | None = None
+    reenabled: bool = False  # 原本被自動停用，這次登記成功後恢復
 
 
 def register_event(store: Store, provider, ev: EventConfig) -> Registration:
@@ -53,4 +55,7 @@ def register_event(store: Store, provider, ev: EventConfig) -> Registration:
                   p.get("name"), area.get("name"), p.get("price"))
         store.upsert_watch(w)
         reg.registered.append(w)
+    # 剛才的票況請求成功，代表目前沒有被限流；重啟即視為要恢復輪詢
+    reg.reenabled = store.reenable_event(ev.event_hex_id)
+    store.clear_alert(disabled_alert_key(ev.event_hex_id))
     return reg

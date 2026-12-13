@@ -100,6 +100,15 @@ class Store:
         return Watch(row["product_id"], row["event_hex_id"], row["area_id"], row["session_id"],
                      row["name"], row["area_name"], row["price"])
 
+    def disable_watches_except(self, keep: set[str]) -> list[str]:
+        """停用不在設定檔中的票種，回傳被停用的 product_id。"""
+        rows = self.conn.execute("SELECT product_id FROM watches WHERE enabled=1 ORDER BY rowid").fetchall()
+        drop = [r[0] for r in rows if r[0] not in keep]
+        if drop:
+            with self.conn:
+                self.conn.executemany("UPDATE watches SET enabled=0 WHERE product_id=?", [(p,) for p in drop])
+        return drop
+
     def get_watch(self, product_id: str) -> Watch | None:
         row = self.conn.execute("SELECT * FROM watches WHERE product_id=?", (product_id,)).fetchone()
         return self._watch(row) if row else None
@@ -161,9 +170,13 @@ class Store:
 
     # --- deliveries ---
     def pending_events(self) -> list[ReleaseEvent]:
+        """尚未交付的釋票／開賣事件。其他狀態變化不需要交付，不列入；已停用票種的事件也不交付。"""
         rows = self.conn.execute(
             "SELECT c.id, c.product_id, c.from_status, c.to_status, c.detected_at FROM status_changes c "
-            "LEFT JOIN deliveries d ON d.change_id=c.id WHERE d.change_id IS NULL ORDER BY c.id"
+            "JOIN watches w ON w.product_id=c.product_id AND w.enabled=1 "
+            "LEFT JOIN deliveries d ON d.change_id=c.id "
+            "WHERE d.change_id IS NULL AND c.to_status='available' "
+            "AND c.from_status IN ('sold_out','not_started') ORDER BY c.id"
         ).fetchall()
         out = []
         for r in rows:
@@ -231,6 +244,14 @@ class Store:
                 "blocked_count=excluded.blocked_count, disabled=excluded.disabled",
                 (h.event_hex_id, h.last_success_at, h.consecutive_failures, h.blocked_count, int(h.disabled)),
             )
+
+    def reenable_event(self, event_hex_id: str) -> bool:
+        """重新登記活動時解除自動停用並清除限流計數；原本為停用時回傳 True。"""
+        h = self.health(event_hex_id)
+        if not (h.disabled or h.blocked_count or h.consecutive_failures):
+            return False
+        self._save_health(Health(event_hex_id, h.last_success_at, 0, 0, False))
+        return h.disabled
 
     def mark_success(self, event_hex_id: str, now: float) -> None:
         h = self.health(event_hex_id)
