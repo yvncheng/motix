@@ -1,0 +1,20 @@
+# Python 產物
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# 本機設定與憑證（範例檔 watches.example.toml 仍納入版控）
+/watches.toml
+.env
+.env.*
+
+# 執行時資料：SQLite 狀態與探測結果
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.jsonl
